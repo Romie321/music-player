@@ -72,7 +72,9 @@ export const MusicProvider = ({ children }) => {
     const [volume, setVolume] = useState(1);
     const [playlist, setPlaylist] = useState([]);
 
-    useEffect(() => {}, []);
+    useEffect(() => {
+      const savedPlaylists = localStorage.getItem("");
+    }, []);
 
     useEffect(() => {
       if (playlist.length > 0) {
