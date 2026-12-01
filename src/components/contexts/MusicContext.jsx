@@ -75,7 +75,7 @@ export const MusicProvider = ({ children }) => {
     useEffect(() => {
       const savedPlaylists = localStorage.getItem("musicPlayerPlaylists");
       if (savedPlaylists) {
-        const playlists = JSON.parse();
+        const playlists = JSON.parse(savedPlaylists);
       }
     }, []);
 
