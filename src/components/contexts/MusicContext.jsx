@@ -72,6 +72,8 @@ export const MusicProvider = ({ children }) => {
     const [volume, setVolume] = useState(1);
     const [playlist, setPlaylist] = useState([]);
 
+    useEffect(() => {}, []);
+
     useEffect(() => {
       if (playlist.length > 0) {
         localStorage.setItem("musicPlayerPlaylists", JSON.stringify(playlist));
