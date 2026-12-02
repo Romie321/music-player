@@ -84,7 +84,7 @@ export const MusicProvider = ({ children }) => {
       if (playlist.length > 0) {
         localStorage.setItem("musicPlayerPlaylists", JSON.stringify(playlist));
       } else {
-        localStorage.removeItem();
+        localStorage.removeItem(musicPlayerPlaylists);
       }
     }, [playlist]);
 
