@@ -83,6 +83,7 @@ export const MusicProvider = ({ children }) => {
     useEffect(() => {
       if (playlist.length > 0) {
         localStorage.setItem("musicPlayerPlaylists", JSON.stringify(playlist));
+      } else {
       }
     }, [playlist]);
 
