@@ -62,7 +62,7 @@ export const MusicProvider = ({ children }) => {
     },
   ];
 
-  export const useMusic = () => {
+  export const MusicProvider = () => {
     const [allSongs, setAllSongs] = useState(songs);
     const [currentTrack, setCurrentTrack] = useState(songs[0]);
     const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
