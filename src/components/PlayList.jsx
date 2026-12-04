@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMusic } from "../contexts/MusicContext";
 
 export const PlayList = () => {
   const [newPlayListName, setNewPlayListName] = useState("");
