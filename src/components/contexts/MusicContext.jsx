@@ -2,7 +2,7 @@ import { createContext, useEffect, useState } from "react";
 
 const MusicContext = createContext();
 
-  const songs = [
+const songs = [
     {
       id: 1,
       title: "Cyberpunk",
