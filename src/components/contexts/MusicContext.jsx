@@ -2,7 +2,6 @@ import { createContext, useEffect, useState } from "react";
 
 const MusicContext = createContext();
 
-export const MusicProvider = ({ children }) => {
   const songs = [
     {
       id: 1,
