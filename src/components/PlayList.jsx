@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMusic } from "../contexts/MusicContext";
 
 export const PlayList = () => {
-  const [newPlayListName, setNewPlayListName] = useState("");
+  const [newPlaylistName, setNewPlayListName] = useState("");
   const [selectPlaylist, setSelectPlaylist] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
@@ -30,7 +30,7 @@ export const PlayList = () => {
   });
 
   const handleCreatePlaylist = () => {
-    if (newPlaylist.trim()) {
+    if (newPlaylistName.trim()) {
       createPlaylist(newPlayListName.trim());
       setNewPlayListName("");
     }
