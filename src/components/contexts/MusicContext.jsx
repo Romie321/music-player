@@ -135,7 +135,7 @@ export const MusicProvider = ({ children }) => {
   };
 
   const addSongToPlaylist = (playlistId, song) => {
-    setPlayList((prev) =>
+    setPlaylist((prev) =>
       prev.map((playlist) => {
         if (playlist.id === playlistId) {
           return { ...playlist, song: [...playlist.songs, song] };
