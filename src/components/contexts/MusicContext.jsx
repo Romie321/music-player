@@ -168,7 +168,7 @@ export const MusicProvider = ({ children }) => {
         volume,
         setVolume,
         createPlaylist,
-        playlists,
+        playlist,
         addSongToPlaylist,
         deletePlaylist,
       }}
