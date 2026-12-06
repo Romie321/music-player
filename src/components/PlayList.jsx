@@ -14,6 +14,7 @@ export const PlayList = () => {
     currentTrackIndex,
     handlePlaySong,
     deletePlaylist,
+    addSongToPlaylist,
   } = useMusic();
 
   const filteredSongs = allSongs.filter((song) => {
