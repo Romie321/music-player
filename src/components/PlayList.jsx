@@ -31,7 +31,7 @@ export const PlayList = () => {
 
   const handleCreatePlaylist = () => {
     if (newPlaylistName.trim()) {
-      createPlaylist(newPlayListName.trim());
+      createPlaylist(newPlaylistName.trim());
       setNewPlayListName("");
     }
   };
