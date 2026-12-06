@@ -37,7 +37,7 @@ export const PlayList = () => {
 
   const handleAddSong = (song) => {
     if (selectPlaylist) {
-      addSongToPlaylist(selectedPlaylist.id, song);
+      addSongToPlaylist(selectPlaylist.id, song);
       setSearchQuery("");
       setShowDropdown(false);
     }
