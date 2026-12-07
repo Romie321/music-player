@@ -147,7 +147,7 @@ export const MusicProvider = ({ children }) => {
   };
 
   const play = () => setIsPlaying(true);
-  const pause = setIsPlaying(false);
+  const pause = () => setIsPlaying(false);
 
   return (
     <MusicContext.Provider
