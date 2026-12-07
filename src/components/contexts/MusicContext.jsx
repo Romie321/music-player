@@ -146,7 +146,7 @@ export const MusicProvider = ({ children }) => {
     );
   };
 
-  const play = setIsPlaying(true);
+  const play = () => setIsPlaying(true);
   const pause = setIsPlaying(false);
 
   return (
