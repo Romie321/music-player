@@ -171,6 +171,7 @@ export const MusicProvider = ({ children }) => {
         playlist,
         addSongToPlaylist,
         deletePlaylist,
+        setCurrentTime,
       }}
     >
       {children}
