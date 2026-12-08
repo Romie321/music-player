@@ -180,7 +180,7 @@ export const MusicProvider = ({ children }) => {
 };
 
 export const useMusic = () => {
-  const contextValue = useContext(musicContext);
+  const contextValue = useContext(MusicContext);
   if (!contextValue) {
     throw new Error("useMusic must be used inside of MusicProvider");
   }
