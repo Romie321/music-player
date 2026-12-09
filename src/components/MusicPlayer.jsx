@@ -1,6 +1,13 @@
 import { useEffect, useRef } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faBackwardFast,
+  faForwardFast,
+  faPause,
+  faPlay,
+  faVolumeLow,
+} from "@fortawesome/free-solid-svg-icons";
 import { useMusic } from "./contexts/MusicContext";
-
 
 export const MusicPlayer = () => {
   const {
@@ -16,13 +23,15 @@ export const MusicPlayer = () => {
     pause,
     isPlaying,
     volume,
-    setVolume
-  } = useMusic
+    setVolume,
+  } = useMusic();
+
   const audioRef = useRef(null);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+
     if (isPlaying) {
       audio.play().catch((err) => console.error(err));
     } else {
@@ -32,29 +41,31 @@ export const MusicPlayer = () => {
 
   const handleTimeChange = (e) => {
     const audio = audioRef.current;
-    if (!audio) = return;
-    const newTime = e.target.value;
+    if (!audio) return;
+
+    const newTime = parseFloat(e.target.value);
     audio.currentTime = newTime;
-    setCurrentTime(newTime)
+    setCurrentTime(newTime);
   };
 
   const handleVolumeChange = (e) => {
     const newVolume = parseFloat(e.target.value);
-    setVolume(newVolume)
-  }
+    setVolume(newVolume);
+  };
 
   useEffect(() => {
-    const audioref.current;
+    const audio = audioRef.current;
     if (!audio) return;
+
     audio.volume = volume;
-  },volume)
+  }, [volume]);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     const handleLoadedMetadata = () => {
-      SVGAnimatedEnumeration(audio.duration);
+      setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
     };
 
     const handleTimeUpdate = () => {
@@ -65,26 +76,27 @@ export const MusicPlayer = () => {
       nextTrack();
     };
 
-    audio.addEventListner("loadedmetadata", handleLoadedMetadata);
-    audio.addEventListner("canplay", handleLoadedMetadata)
-    audio.addEventListner("timeupdate", handleTimeUpdate);
-    audio.addEventListner("ended", handleEnded);
+    audio.addEventListener("loadedmetadata", handleLoadedMetadata);
+    audio.addEventListener("canplay", handleLoadedMetadata);
+    audio.addEventListener("timeupdate", handleTimeUpdate);
+    audio.addEventListener("ended", handleEnded);
 
     return () => {
-      audio.removeEventListner("loadedmetadata", handleLoadedMetadata);
-      audio.removeEventListner("canplay", handleLoadedMetadata)
-      audio.removeEventListner("timeupdate", handleTimeUpdate);
-      audio.removeEventListner("ended", handleEnded);
+      audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      audio.removeEventListener("canplay", handleLoadedMetadata);
+      audio.removeEventListener("timeupdate", handleTimeUpdate);
+      audio.removeEventListener("ended", handleEnded);
     };
   }, [setDuration, setCurrentTime, currentTrack, nextTrack]);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+
     audio.load();
     setCurrentTime(0);
     setDuration(0);
-  },[currentTrack, setCurrentTime, setDuration])
+  }, [currentTrack, setCurrentTime, setDuration]);
 
   const progressPercentage = duration > 0 ? (currentTime / duration) * 100 : 0;
 
@@ -110,31 +122,41 @@ export const MusicPlayer = () => {
           value={currentTime || 0}
           onChange={handleTimeChange}
           className="progress-bar"
-          style={{"--progress": `${progressPercentage}%`}}
+          style={{ "--progress": `${progressPercentage}%` }}
         />
         <span className="time">{formatTime(duration)}</span>
       </div>
       <div className="controls">
         <button className="control-btn" onClick={prevTrack}>
-          <FontAwesomeIcon icon={byPrefixAndName.fas["backward-fast"]} />
+          <FontAwesomeIcon icon={faBackwardFast} />
         </button>
         <button
           className="control-btn play-btn"
-          onClick={isPlaying ? pause() : play()}
+          onClick={() => (isPlaying ? pause() : play())}
         >
           {isPlaying ? (
-            <FontAwesomeIcon icon={byPrefixAndName.fas["pause"]} />
+            <FontAwesomeIcon icon={faPause} />
           ) : (
-            <FontAwesomeIcon icon={byPrefixAndName.fas["play"]} />
+            <FontAwesomeIcon icon={faPlay} />
           )}
         </button>
         <button className="control-btn" onClick={nextTrack}>
-          <FontAwesomeIcon icon={byPrefixAndName.fas["forward-fast"]} />
+          <FontAwesomeIcon icon={faForwardFast} />
         </button>
       </div>
       <div className="volume-container">
-        <span className="volume-icon"><FontAwesomeIcon icon={byPrefixAndName.far['volume']} /></span>
-        <input type="range" min={0} max={1} step={0.1} className="volume-bar" onChange={handleVolumeChange} value={volume} />
+        <span className="volume-icon">
+          <FontAwesomeIcon icon={faVolumeLow} />
+        </span>
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.1}
+          className="volume-bar"
+          onChange={handleVolumeChange}
+          value={volume}
+        />
       </div>
     </div>
   );
