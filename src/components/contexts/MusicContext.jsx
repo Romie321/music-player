@@ -69,15 +69,16 @@ export const MusicProvider = ({ children }) => {
   const [duration, setDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(1);
-  const [playlist, setPlaylist] = useState([]);
+  const [playlist, setPlaylist] = useState(() => {
+    if (typeof window === "undefined") return [];
 
-  useEffect(() => {
-    const savedPlaylists = localStorage.getItem("musicPlayerPlaylists");
-    if (savedPlaylists) {
-      const playlists = JSON.parse(savedPlaylists);
-      setPlaylist(playlists);
+    try {
+      const savedPlaylists = window.localStorage.getItem("musicPlayerPlaylists");
+      return savedPlaylists ? JSON.parse(savedPlaylists) : [];
+    } catch {
+      return [];
     }
-  }, []);
+  });
 
   useEffect(() => {
     if (playlist.length > 0) {
