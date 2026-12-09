@@ -73,7 +73,9 @@ export const MusicProvider = ({ children }) => {
     if (typeof window === "undefined") return [];
 
     try {
-      const savedPlaylists = window.localStorage.getItem("musicPlayerPlaylists");
+      const savedPlaylists = window.localStorage.getItem(
+        "musicPlayerPlaylists",
+      );
       return savedPlaylists ? JSON.parse(savedPlaylists) : [];
     } catch {
       return [];
@@ -180,6 +182,7 @@ export const MusicProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useMusic = () => {
   const contextValue = useContext(MusicContext);
   if (!contextValue) {
