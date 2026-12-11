@@ -5,25 +5,25 @@ export const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <link className="brand-link" to="/">
+        <Link className="brand-link" to="/">
           <FontAwesomeIcon icon={byPrefixAndName.far["music"]} />
           Music Player
           <FontAwesomeIcon icon={byPrefixAndName.far["music"]} />
-        </link>
+        </Link>
       </div>
       <div className="navbar-links">
-        <link
+        <Link
           className={`nav-link ${location.pathname === "/" ? "active" : ""}`}
           to="/"
         >
           All Songs
-        </link>
-        <link
+        </Link>
+        <Link
           className={`nav-link ${location.pathname === "/playlists" ? "active" : ""}`}
           to="/playlists"
         >
           Playlists
-        </link>
+        </Link>
       </div>
     </nav>
   );
