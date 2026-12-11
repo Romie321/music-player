@@ -264,6 +264,7 @@ body {
   border-radius: 2px;
   outline: none;
   cursor: pointer;
+  appearance: none;
   -webkit-appearance: none;
 }
 
