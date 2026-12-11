@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { byPrefixAndName } from "@fortawesome/fontawesome-svg-core";
 import { Link, useLocation } from "react-router";
 
 export const Navbar = () => {
