@@ -276,7 +276,7 @@ body {
   cursor: pointer;
 }
 
-.volume-bar:: ::-moz-range-thumb {
+.volume-bar::-moz-range-thumb {
   height: 12px;
   width: 12px;
   border: none;
