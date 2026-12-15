@@ -1,5 +1,5 @@
 import { AllSongs } from "./components/AllSongs";
-import {PlayList} from "./component/PlayList"
+import { PlayList } from "./components/PlayList";
 import { MusicPlayer } from "./components/MusicPlayer";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { MusicProvider } from "./components/contexts/MusicContext";
@@ -10,10 +10,10 @@ function App() {
     <BrowserRouter>
       <MusicProvider>
         <div className="app">
-         <Navbar />
-         <main className="app-main">
+          <Navbar />
+          <main className="app-main">
             <div className="player-section">
-             <MusicPlayer />
+              <MusicPlayer />
             </div>
             <div className="content-section">
               <Routes>
