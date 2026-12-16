@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { byPrefixAndName } from "@fortawesome/fontawesome-svg-core";
+import { faMusic } from "@fortawesome/free-solid-svg-icons";
 import { Link, useLocation } from "react-router";
 
 export const Navbar = () => {
@@ -8,9 +8,9 @@ export const Navbar = () => {
     <nav className="navbar">
       <div className="navbar-brand">
         <Link className="brand-link" to="/">
-          <FontAwesomeIcon icon={byPrefixAndName.far["music"]} />
+          <FontAwesomeIcon icon={faMusic} />
           Music Player
-          <FontAwesomeIcon icon={byPrefixAndName.far["music"]} />
+          <FontAwesomeIcon icon={faMusic} />
         </Link>
       </div>
       <div className="navbar-links">
