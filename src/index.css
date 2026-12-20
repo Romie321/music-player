@@ -149,6 +149,7 @@ body {
   align-items: center;
   gap: 1rem;
   margin-bottom: 2rem;
+  width: 80%;
 }
 
 .time {
