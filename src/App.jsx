@@ -18,7 +18,7 @@ function App() {
             <div className="content-section">
               <Routes>
                 <Route path="/" element={<AllSongs />} />
-                <Route path="playlist" element={<PlayList />} />
+                <Route path="playlists" element={<PlayList />} />
               </Routes>
             </div>
           </main>

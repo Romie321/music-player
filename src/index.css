@@ -365,6 +365,68 @@ body {
   font-style: italic;
 }
 
+.playlists h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+  color: ghostwhite;
+  text-align: center;
+}
+
+.create-playlist,
+.playlist-item {
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+}
+
+.create-playlist h3,
+.playlist-header h3 {
+  margin: 0 0 1rem;
+  color: ghostwhite;
+}
+
+.playlist-form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.playlist-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: ghostwhite;
+}
+
+.create-btn,
+.delete-playlist-btn {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.2);
+  color: ghostwhite;
+  cursor: pointer;
+}
+
+.playlist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  cursor: pointer;
+}
+
 .song-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));

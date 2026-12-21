@@ -20,6 +20,7 @@ The purpose of this project is to strengthen my React skills by building a fully
 - Display current song information
 - Track playback progress
 - Album artwork display
+- Create and manage playlists with local storage persistence
 - Responsive design for desktop and mobile devices
 - Interactive user interface
 
@@ -101,9 +102,7 @@ This project helps me practice:
 - Repeat modes
 - Volume controls
 - Song search
-- Playlist creation and management
 - Dark and light theme toggle
-- Local storage persistence
 - Music API integration
 
 ## 🤝 Contributions

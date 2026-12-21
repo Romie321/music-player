@@ -65,7 +65,7 @@ export const PlayList = () => {
             type="text"
             placeholder="Playlist name..."
             className="playlist-input"
-            onClick={(e) => setNewPlayListName(e.target.value)}
+            onChange={(e) => setNewPlayListName(e.target.value)}
             value={newPlaylistName}
           />
           <button className="create-btn" onClick={handleCreatePlaylist}>
@@ -77,8 +77,8 @@ export const PlayList = () => {
         {playlists.length === 0 ? (
           <p className="empty-message">No playlists have been created yet.</p>
         ) : (
-          playlists.map((playlist, key) => (
-            <div playlist-item key={key}>
+          playlists.map((playlist) => (
+            <div className="playlist-item" key={playlist.id}>
               <div className="playlist-header">
                 <h3>{playlist.name}</h3>
                 <div className="playlist-actions">
@@ -116,9 +116,9 @@ export const PlayList = () => {
                           No songs found.
                         </div>
                       ) : (
-                        filteredSongs.slice(0, 5).map((song, key) => (
+                        filteredSongs.slice(0, 5).map((song) => (
                           <div
-                            key={key}
+                            key={song.id}
                             className="dropdown-item"
                             onClick={() => handleAddSong(song)}
                           >
@@ -135,10 +135,10 @@ export const PlayList = () => {
                 {playlist.songs.length === 0 ? (
                   <p>No songs are in this playlist.</p>
                 ) : (
-                  playlist.songs.map((song, key) => (
+                  playlist.songs.map((song) => (
                     <div
                       className={`playlist-song ${currentTrackIndex === allSongs.findIndex((s) => s.id === song.id) ? "active" : ""}`}
-                      key={key}
+                      key={song.id}
                       onClick={() => handlePlayFromPlaylist(song)}
                     >
                       <div className="song-info">
