@@ -69,7 +69,7 @@ export const MusicProvider = ({ children }) => {
   const [duration, setDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(1);
-  const [playlist, setPlaylist] = useState(() => {
+  const [playlists, setPlaylists] = useState(() => {
     if (typeof window === "undefined") return [];
 
     try {
@@ -83,12 +83,12 @@ export const MusicProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    if (playlist.length > 0) {
-      localStorage.setItem("musicPlayerPlaylists", JSON.stringify(playlist));
+    if (playlists.length > 0) {
+      localStorage.setItem("musicPlayerPlaylists", JSON.stringify(playlists));
     } else {
       localStorage.removeItem("musicPlayerPlaylists");
     }
-  }, [playlist]);
+  }, [playlists]);
 
   const handlePlaySong = (song, index) => {
     setCurrentTrack(song);
@@ -128,20 +128,20 @@ export const MusicProvider = ({ children }) => {
       songs: [],
     };
 
-    setPlaylist((prev) => [...prev, newPlaylist]);
+    setPlaylists((prev) => [...prev, newPlaylist]);
   };
 
   const deletePlaylist = (playlistId) => {
-    setPlaylist((prev) =>
+    setPlaylists((prev) =>
       prev.filter((playlist) => playlist.id !== playlistId),
     );
   };
 
   const addSongToPlaylist = (playlistId, song) => {
-    setPlaylist((prev) =>
+    setPlaylists((prev) =>
       prev.map((playlist) => {
         if (playlist.id === playlistId) {
-          return { ...playlist, song: [...playlist.songs, song] };
+          return { ...playlist, songs: [...playlist.songs, song] };
         } else {
           return playlist;
         }
@@ -171,7 +171,7 @@ export const MusicProvider = ({ children }) => {
         volume,
         setVolume,
         createPlaylist,
-        playlist,
+        playlists,
         addSongToPlaylist,
         deletePlaylist,
         setCurrentTime,
