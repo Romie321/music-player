@@ -238,6 +238,11 @@ body {
   transform: scale(1.05);
 }
 
+.control-btn {
+  height: 35px;
+  width: 45px;
+}
+
 .play-btn {
   height: 50px;
   width: 50px;
