@@ -36,6 +36,7 @@ body {
   font-size: 3.5rem;
   font-weight: 700;
   margin: 0;
+  background: linear-gradient(45deg, #10b981, #059669, #047857);
 }
 
 /*Playlist*/
