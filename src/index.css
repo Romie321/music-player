@@ -50,6 +50,9 @@ body {
   margin: 0.5rem 0 0 0;
 }
 
+@keyframes gradientShift {
+}
+
 /*Playlist*/
 .playlist {
   background: rgba(255, 255, 255, 0.1);
