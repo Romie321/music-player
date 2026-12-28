@@ -67,6 +67,9 @@ body {
   align-items: start;
 }
 
+.content-section {
+}
+
 /*Playlist*/
 .playlist {
   background: rgba(255, 255, 255, 0.1);
