@@ -80,6 +80,7 @@ body {
 
 @media (max-width: 768px) {
   .app-main {
+    grid-template-columns: 1fr;
   }
 }
 
