@@ -82,6 +82,8 @@ body {
   .app-main {
     grid-template-columns: 1fr;
   }
+  .app-header h1 {
+  }
 }
 
 /*Playlist*/
