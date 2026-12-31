@@ -279,6 +279,7 @@ body {
 
 .controls {
   display: flex;
+  justify-content: center;
 }
 
 .control-btn {
