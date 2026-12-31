@@ -278,6 +278,7 @@ body {
 }
 
 .controls {
+  display: flex;
 }
 
 .control-btn {
