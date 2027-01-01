@@ -180,6 +180,9 @@ body {
   width: 6px;
 }
 
+.playlist::-webkit-scrollbar-track {
+}
+
 /*Music Player*/
 .music-player {
   background: rgba(255, 255, 255, 0.1);
