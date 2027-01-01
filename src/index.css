@@ -175,6 +175,10 @@ body {
   color: rgba(255, 255, 255, 0.7);
 }
 
+/*Scrollbar*/
+.playlist::-webkit-scrollbar {
+}
+
 /*Music Player*/
 .music-player {
   background: rgba(255, 255, 255, 0.1);
