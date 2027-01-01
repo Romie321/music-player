@@ -177,6 +177,7 @@ body {
 
 /*Scrollbar*/
 .playlist::-webkit-scrollbar {
+  width: 6px;
 }
 
 /*Music Player*/
