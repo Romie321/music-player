@@ -190,6 +190,9 @@ body {
   border-radius: 3px;
 }
 
+.playlist::-webkit-scrollbar-thumb:hover {
+}
+
 /*Music Player*/
 .music-player {
   background: rgba(255, 255, 255, 0.1);
